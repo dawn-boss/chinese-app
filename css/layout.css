@@ -1,0 +1,175 @@
+/* ==========================================================================
+   layout.css — app shell, header, screen container
+   ========================================================================== */
+
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(1100px 620px at 50% -180px, rgba(42, 131, 95, 0.20), transparent 70%),
+    radial-gradient(760px 460px at 108% 104%, rgba(18, 84, 79, 0.34), transparent 66%),
+    var(--ink);
+}
+
+/* ---------- header ---------- */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-4);
+  background: rgba(9, 35, 40, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--mint-a20);
+}
+
+.header-back {
+  display: grid;
+  place-items: center;
+  width: 36px; height: 36px;
+  border-radius: var(--r-pill);
+  color: var(--mint);
+  background: var(--mint-a10);
+  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+}
+.header-back:hover { background: var(--mint-a20); transform: translateX(-2px); }
+.header-back[hidden] { display: none; }
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-right: auto;
+  min-width: 0;
+}
+
+.header-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(150deg, var(--green-400), var(--deep));
+  font-family: var(--font-cn);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cream);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-brand__text {
+  font-weight: 800;
+  font-size: var(--fs-md);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-tools { position: relative; }
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px; height: 36px;
+  border-radius: var(--r-pill);
+  color: var(--mint);
+  transition: background 0.18s var(--ease);
+}
+.icon-btn:hover { background: var(--mint-a15, var(--mint-a10)); }
+
+.header-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 190px;
+  padding: var(--sp-2);
+  background: var(--ink-700);
+  border: 1px solid var(--mint-a20);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: menu-in 0.16s var(--ease);
+}
+.header-menu[hidden] { display: none; }
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.header-menu__item {
+  text-align: left;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--cream-dim);
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+.header-menu__item:hover { background: var(--mint-a10); color: var(--cream); }
+
+/* ---------- main ---------- */
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-7);
+  outline: none;
+}
+
+.screen {
+  animation: screen-in 0.3s var(--ease);
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Screens that host a game/card benefit from vertical centering */
+.screen--stage {
+  min-height: calc(100vh - var(--header-h) - var(--sp-7) - var(--sp-5));
+  display: flex;
+  flex-direction: column;
+}
+
+.screen-head {
+  margin-bottom: var(--sp-5);
+}
+
+.screen-head__eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.screen-head__title {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: var(--sp-1);
+}
+
+.screen-head__sub {
+  margin-top: var(--sp-2);
+  color: var(--cream-dim);
+  font-size: var(--fs-sm);
+  max-width: 52ch;
+}
+
+@media (max-width: 560px) {
+  .app-main { padding: var(--sp-4) var(--sp-3) var(--sp-6); }
+  .screen-head__title { font-size: var(--fs-lg); }
+}
